@@ -2,20 +2,19 @@
 
 import { useEffect, useState } from "react";
 import Script from "next/script";
-import { CONSENT_EVENT, readConsent, type Consent } from "@/lib/consent";
+import { onConsentChange, readConsent } from "@/lib/millibar-consent";
 
-const GA_ID = "G-Y0V9Z9XVY2";
+export const GA_ID = "G-Y0V9Z9XVY2";
+/** Where this site kept the choice before the shared `mbar_consent` cookie; migrated once. */
+export const LEGACY_CONSENT_KEY = "ean-calc-consent";
 
-/** Loads Google Analytics only after the visitor accepts the consent banner. */
+/** Loads Google Analytics only after the visitor accepts, here or on any other *.millibar.io site. */
 export function Analytics() {
   const [accepted, setAccepted] = useState(false);
 
   useEffect(() => {
-    setAccepted(readConsent() === "accepted");
-    const onChange = (event: Event) =>
-      setAccepted((event as CustomEvent<Consent>).detail === "accepted");
-    window.addEventListener(CONSENT_EVENT, onChange);
-    return () => window.removeEventListener(CONSENT_EVENT, onChange);
+    setAccepted(readConsent(LEGACY_CONSENT_KEY) === "accepted");
+    return onConsentChange((value) => setAccepted(value === "accepted"), [GA_ID]);
   }, []);
 
   if (!accepted) return null;

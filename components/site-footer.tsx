@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsLink } from "@/components/consent-banner";
 
 const FOOTER_LINKS = [
   { href: "/about", label: "About" },
@@ -24,6 +25,7 @@ export function SiteFooter() {
             {link.label}
           </Link>
         ))}
+        <CookieSettingsLink className="transition hover:text-foreground" />
         <a href="https://millibar.io" className="transition hover:text-foreground">
           millibar.io <span aria-hidden="true">↗</span>
         </a>

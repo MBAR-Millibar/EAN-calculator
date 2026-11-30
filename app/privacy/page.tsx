@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 import { COMPANY, CONTACT } from "@/lib/site";
-import { CONSENT_KEY } from "@/lib/consent";
+import { CookieSettingsLink } from "@/components/consent-banner";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Millibar Nitrox",
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       eyebrow="Privacy"
       title="Privacy policy"
       intro="Millibar Nitrox has no accounts and your calculations never leave your browser. This page explains the little data that is processed."
-      lastUpdated="13 October 2026"
+      lastUpdated="30 November 2026"
     >
       <p>
         This policy covers Millibar Nitrox at ean.millibar.io only. Other
@@ -71,11 +71,22 @@ export default function PrivacyPage() {
 
       <h2>4. Google Analytics (only with your consent)</h2>
       <p>
-        If you click &quot;Accept&quot; in the cookie banner, we use Google
-        Analytics 4 to understand how the calculator is used, for example which
-        tabs are opened and roughly where visitors come from. If you click
-        &quot;Decline&quot;, or do not choose, Google Analytics is not loaded
-        and no analytics cookies are set.
+        If you click &quot;Accept&quot; in the cookie banner, here or on
+        another Millibar website, we use Google Analytics 4 to understand how
+        the calculator is used, for example which tabs are opened and roughly
+        where visitors come from. Google Analytics is loaded only after you
+        accept. If you click &quot;Decline&quot;, or do not choose, it is not
+        loaded and no analytics cookies are set.
+      </p>
+      <p>
+        Your choice is stored in a cookie named <code>mbar_consent</code> on
+        the domain <code>.millibar.io</code>. It applies to all Millibar
+        websites on millibar.io and its subdomains, and if you change or
+        withdraw it on any of them, the change applies to all. The cookie
+        contains only &ldquo;granted&rdquo; or &ldquo;denied&rdquo; and expires
+        after 180 days. Storing it is strictly necessary to remember your
+        decision (§ 25(2) TDDDG). Each website may report to its own Google
+        Analytics property; the provider and purpose are the same.
       </p>
       <p>
         The provider is Google Ireland Limited, Gordon House, Barrow Street,
@@ -88,29 +99,27 @@ export default function PrivacyPage() {
       </p>
       <p>
         Legal basis: your consent (Art. 6(1)(a) GDPR and § 25(1) TDDDG). You
-        can withdraw it at any time with effect for the future by deleting
-        this site&apos;s cookies and stored data in your browser; the banner
-        then asks again. More information:{" "}
+        can change or withdraw it at any time with effect for the future via{" "}
+        <CookieSettingsLink className="font-medium text-primary underline-offset-4 hover:underline" />{" "}
+        (also in the footer). If you decline, the Google Analytics cookies are
+        deleted. More information:{" "}
         <a href="https://policies.google.com/privacy">Google privacy policy</a>.
       </p>
 
       <h2>5. Data stored in your browser</h2>
       <p>
-        The site stores two small values in your browser&apos;s local storage.
-        They never leave your device:
+        Besides the <code>mbar_consent</code> cookie described above, the site
+        stores one small value in your browser&apos;s local storage. It never
+        leaves your device:
       </p>
       <ul>
         <li>
           <code>theme</code>: whether you chose the light or dark theme.
         </li>
-        <li>
-          <code>{CONSENT_KEY}</code>: whether you accepted or declined
-          analytics, so the banner is not shown on every visit.
-        </li>
       </ul>
       <p>
-        Both are needed to provide the features you asked for (§ 25(2) TDDDG)
-        and do not require consent. You can delete them at any time in your
+        It is needed to provide the feature you asked for (§ 25(2) TDDDG) and
+        does not require consent. You can delete it at any time in your
         browser settings.
       </p>
       <p>
