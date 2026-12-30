@@ -76,6 +76,18 @@ export default function ImprintPage() {
         and any kind of use outside the limits of copyright require the written
         consent of the respective author or creator.
       </p>
+
+      <h2>Trademarks</h2>
+      <p>
+        &quot;millibar.io&quot; is a registered European Union trademark (EUIPO
+        no. 019422256) of {COMPANY.name}.
+      </p>
+      <p>
+        All trademarks, logos and brand names are the property of their
+        respective owners. All company, product and service names used in this
+        website are for identification purposes only. Use of these names,
+        trademarks and brands does not imply endorsement.
+      </p>
     </LegalPage>
   );
 }

@@ -11,7 +11,7 @@ const FOOTER_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between md:px-10">
+    <footer className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-xs text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:justify-between md:px-10">
       <Link href="/" className="inline-flex items-center gap-2 font-semibold text-foreground">
         <span className="brand-mark brand-mark-small" aria-hidden="true">
           <span />
@@ -34,6 +34,7 @@ export function SiteFooter() {
           Back to top ↑
         </a>
       </nav>
+      <p className="w-full">millibar.io® is a registered EU trademark of MBAR - Millibar Technologies UG (haftungsbeschränkt).</p>
     </footer>
   );
 }
